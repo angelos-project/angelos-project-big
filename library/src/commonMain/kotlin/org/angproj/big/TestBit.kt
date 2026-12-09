@@ -28,7 +28,7 @@ package org.angproj.big
 public fun BigInt.testBit(pos: Int): Boolean = BigInt.innerTestBit(this.mag, this.sigNum, pos)
 
 internal fun BigInt.Companion.innerTestBit(x: IntArray, xSig: BigSigned, pos: Int): Boolean {
-    ensure(pos >= 0) { BigMathException("Can not flip an imaginary bit at a negative position.") }
+    ensure(pos >= 0) { ArithmeticException("Can not flip an imaginary bit at a negative position.") }
 
     val xnz = x.firstNonzero()
     return x.intGetComp(pos.floorDiv(Int.SIZE_BITS), xSig, xnz) and (1 shl (pos and 31)) != 0

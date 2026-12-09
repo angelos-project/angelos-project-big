@@ -52,6 +52,6 @@ class TestBitTest {
     fun testNegPos() {
         val number = Sampler.abstractBigInt(192)
 
-        assertFailsWith<BigMathException> { number.testBit(-100) }
+        assertFailsWith<ArithmeticException> { number.testBit(-100) }
     }
 }

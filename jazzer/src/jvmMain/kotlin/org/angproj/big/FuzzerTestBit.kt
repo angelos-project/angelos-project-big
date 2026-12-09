@@ -14,7 +14,9 @@ public object FuzzerTestBitKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).testBit(f2).toString()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
+            ""
+        } catch (_: ArithmeticException) {
             ""
         }
 
