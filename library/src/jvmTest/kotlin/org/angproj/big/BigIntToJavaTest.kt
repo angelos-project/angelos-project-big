@@ -172,7 +172,7 @@ class BigIntToJavaTest {
     @Test
     fun testEmptyByteArray() {
         val emptyByteArray = byteArrayOf()
-        assertFailsWith<BigMathException> { bigIntOf(emptyByteArray) }
+        assertFailsWith<NumberFormatException> { bigIntOf(emptyByteArray) }
         assertFailsWith<NumberFormatException> { JavaBigInteger(emptyByteArray) }
     }
 

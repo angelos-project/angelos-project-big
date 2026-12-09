@@ -447,7 +447,7 @@ public object LoadAndSaveBigInt {
      * @throws BigMathException if size is zero.
      */
     public fun <E> internalOf(data: E, size: Int, readOctet: E.(i: Int) -> Byte): BigInt {
-        ensure(size > 0) { BigMathException("Zero length magnitude") }
+        ensure(size > 0) { NumberFormatException("Zero length magnitude") }
 
         val firstOctet = data.readOctet(0).toInt()
         return when (firstOctet < 0) {

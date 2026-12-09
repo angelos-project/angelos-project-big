@@ -13,7 +13,7 @@ public object FuzzerAbsKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).abs().toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
             byteArrayOf()
         }
 
