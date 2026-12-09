@@ -25,7 +25,7 @@ package org.angproj.big
  *
  * @param exponent The non-negative exponent to raise this [BigInt] to.
  * @return A new [BigInt] representing the result of this [BigInt] raised to [exponent].
- * @throws BigMathException if the exponent is negative.
+ * @throws ArithmeticException if the exponent is negative.
  * @throws BigMathException if the exponent is so large that the result would exceed available memory.
  */
 public fun BigInt.pow(exponent: Int): BigInt = when {

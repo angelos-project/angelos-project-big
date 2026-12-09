@@ -26,7 +26,7 @@ package org.angproj.big
  *
  * @param other The divisor [BigInt].
  * @return A new [BigInt] representing the quotient.
- * @throws BigMathException if the divisor is zero.
+ * @throws ArithmeticException if the divisor is zero.
  * */
 public operator fun BigInt.div(other: BigInt): BigInt = divide(other)
 
@@ -37,7 +37,7 @@ public operator fun BigInt.div(other: BigInt): BigInt = divide(other)
  *
  * @param other The divisor [BigInt].
  * @return A new [BigInt] representing the remainder.
- * @throws BigMathException if the divisor is zero.
+ * @throws ArithmeticException if the divisor is zero.
  * */
 public operator fun BigInt.rem(other: BigInt): BigInt = remainder(other)
 
@@ -48,7 +48,7 @@ public operator fun BigInt.rem(other: BigInt): BigInt = remainder(other)
  *
  * @param value The divisor [BigInt].
  * @return A new [BigInt] representing the quotient.
- * @throws BigMathException if the divisor is zero.
+ * @throws ArithmeticException if the divisor is zero.
  * */
 public fun BigInt.divide(value: BigInt): BigInt = divideAndRemainder(value).first
 
@@ -57,7 +57,7 @@ public fun BigInt.divide(value: BigInt): BigInt = divideAndRemainder(value).firs
  *
  * @param value The divisor [BigInt].
  * @return A new [BigInt] representing the remainder.
- * @throws BigMathException if the divisor is zero.
+ * @throws ArithmeticException if the divisor is zero.
  * */
 public fun BigInt.remainder(value: BigInt): BigInt = divideAndRemainder(value).second
 
@@ -67,7 +67,7 @@ public fun BigInt.remainder(value: BigInt): BigInt = divideAndRemainder(value).s
  *
  * @param value The divisor [BigInt].
  * @return A pair of [BigInt] representing the quotient and remainder.
- * @throws BigMathException if the divisor is zero.
+ * @throws ArithmeticException if the divisor is zero.
  * */
 public fun BigInt.divideAndRemainder(
     value: BigInt

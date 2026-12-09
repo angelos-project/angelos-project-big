@@ -32,7 +32,7 @@ import kotlin.math.max
  *
  * @param pos The position of the bit to clear (0-indexed, where 0 is the least significant bit).
  * @return A new [BigInt] with the specified bit cleared to 0.
- * @throws BigMathException if pos is negative.
+ * @throws ArithmeticException if pos is negative.
  */
 public fun BigInt.clearBit(pos: Int): BigInt = BigInt.innerClearBit(this.mag, this.sigNum, pos).valueOf()
 

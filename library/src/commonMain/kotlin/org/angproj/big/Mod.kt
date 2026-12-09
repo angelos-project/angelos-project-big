@@ -25,7 +25,7 @@ package org.angproj.big
  *
  * @param value The modulus to apply. Must be positive.
  * @return A new BigInt in the range [0, value) representing this BigInt modulo value.
- * @throws BigMathException if the modulus is not positive (zero or negative).
+ * @throws ArithmeticException if the modulus is not positive (zero or negative).
  */
 public fun BigInt.mod(value: BigInt): BigInt {
     ensure(value.sigNum.isPositive()) { ArithmeticException("Modulus must be positive.") }

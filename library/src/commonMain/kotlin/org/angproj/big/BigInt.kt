@@ -212,6 +212,6 @@ public fun bigIntOf(value: Long): BigInt = ExportImportBigInt.valueOf(value)
  *
  * @param value The ByteArray to convert to BigInt (interpreted as unsigned).
  * @return A BigInt representing the given unsigned ByteArray.
- * @throws BigMathException if the byte array is empty.
+ * @throws NumberFormatException if the byte array is empty.
  */
 public fun unsignedBigIntOf(value: ByteArray): BigInt = Unsigned.internalOf(value)

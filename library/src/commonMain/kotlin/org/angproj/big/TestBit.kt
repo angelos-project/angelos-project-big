@@ -23,7 +23,7 @@ package org.angproj.big
  *
  * @param pos the position of the bit to test, where 0 is the least significant bit.
  * @return `true` if the bit at the specified position is set, `false` otherwise.
- * @throws BigMathException if `pos` is negative.
+ * @throws ArithmeticException if `pos` is negative.
  * */
 public fun BigInt.testBit(pos: Int): Boolean = BigInt.innerTestBit(this.mag, this.sigNum, pos)
 

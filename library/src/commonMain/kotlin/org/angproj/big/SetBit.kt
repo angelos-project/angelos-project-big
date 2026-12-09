@@ -30,7 +30,7 @@ import kotlin.math.max
  *
  * @param pos The position of the bit to set (0-indexed, where 0 is the least significant bit).
  * @return A new [BigInt] with the specified bit set to 1.
- * @throws BigMathException if pos is negative.
+ * @throws ArithmeticException if pos is negative.
  */
 public fun BigInt.setBit(pos: Int): BigInt = BigInt.innerSetBit(this.mag, this.sigNum, pos).valueOf()
 

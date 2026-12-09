@@ -116,10 +116,10 @@ public object ExportImportBigInt {
      *
      * @param data the integer array to convert.
      * @return a [BigInt] instance with appropriate magnitude and sign.
-     * @throws BigMathException if the array is empty.
+     * @throws NumberFormatException if the array is empty.
      */
     public fun internalOf(data: IntArray): BigInt {
-        ensure(data.isNotEmpty()) { BigMathException("Zero length magnitude") }
+        ensure(data.isNotEmpty()) { NumberFormatException("Zero length magnitude") }
         return when (data[0] < 0) {
             true -> BigInt(makePositive(data), BigSigned.NEGATIVE)
             else -> {

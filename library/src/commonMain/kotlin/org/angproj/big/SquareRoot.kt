@@ -33,7 +33,7 @@ public fun BigInt.sqrt(): BigInt = sqrtAndRemainder().first
  *
  * @return A Pair where the first element is the integer square root of this BigInt,
  *         and the second element is the remainder (this - (sqrt * sqrt)).
- * @throws BigMathException if this BigInt is negative.
+ * @throws ArithmeticException if this BigInt is negative.
  */
 public fun BigInt.sqrtAndRemainder(): Pair<BigInt, BigInt> {
     ensure<ArithmeticException>(this >= BigInt.zero) { ArithmeticException("Square root of negative BigInt is not supported.") }
