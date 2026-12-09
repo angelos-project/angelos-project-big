@@ -14,7 +14,7 @@ public object FuzzerPowKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).clearBit(f2).toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
             byteArrayOf()
         }
 

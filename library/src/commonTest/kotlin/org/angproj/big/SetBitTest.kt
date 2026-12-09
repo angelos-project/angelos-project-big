@@ -48,6 +48,6 @@ class SetBitTest {
     fun testNegPos(): Unit {
         val number = BigInt.one.shiftLeft(192)
 
-        assertFailsWith<BigMathException> { number.setBit(-100) }
+        assertFailsWith<ArithmeticException> { number.setBit(-100) }
     }
 }

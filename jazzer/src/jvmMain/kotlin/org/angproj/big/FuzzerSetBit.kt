@@ -14,7 +14,9 @@ public object FuzzerSetBitKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).setBit(f2).toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
+            byteArrayOf()
+        } catch (_: ArithmeticException) {
             byteArrayOf()
         }
 

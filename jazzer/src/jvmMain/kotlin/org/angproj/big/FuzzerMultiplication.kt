@@ -14,7 +14,7 @@ public object FuzzerMultiplicationKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).multiply(bigIntOf(f2)).toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
             byteArrayOf()
         }
 

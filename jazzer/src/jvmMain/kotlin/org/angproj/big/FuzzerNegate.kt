@@ -13,7 +13,7 @@ public object FuzzerNegateKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).negate().toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
             byteArrayOf()
         }
 
