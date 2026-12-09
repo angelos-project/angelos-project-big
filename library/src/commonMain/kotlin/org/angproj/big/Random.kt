@@ -12,7 +12,7 @@
  * Contributors:
  *      Kristoffer Paulsson - initial implementation
  */
-package org.angproj.big
+/*package org.angproj.big
 
 import org.angproj.sec.SecureRandomException
 import org.angproj.sec.util.*
@@ -98,4 +98,4 @@ public fun BigInt.Companion.createRandomInRange(min: BigInt, max: BigInt): BigIn
     return innerCreateInRange(min, max) {
         it.securelyRandomize()
     }
-}
+}*/
