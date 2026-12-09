@@ -53,6 +53,6 @@ class FlipBitTest {
     fun testNegPos() {
         val number = BigInt.one.shiftLeft(192)
 
-        assertFailsWith<BigMathException> { number.flipBit(-100) }
+        assertFailsWith<ArithmeticException> { number.flipBit(-100) }
     }
 }

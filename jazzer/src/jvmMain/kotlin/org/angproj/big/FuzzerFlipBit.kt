@@ -14,7 +14,9 @@ public object FuzzerFlipBitKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).flipBit(f2).toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
+            byteArrayOf()
+        } catch (_: ArithmeticException) {
             byteArrayOf()
         }
 

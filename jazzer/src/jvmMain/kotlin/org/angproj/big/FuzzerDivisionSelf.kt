@@ -21,7 +21,9 @@ public object FuzzerDivisionSelfKt : FuzzPrefs() {
                 try {
                     dividend.divideAndRemainder(divisor)
                     assertFalse(true)
-                } catch (_: BigMathException) {
+                } catch (_: ArithmeticException) {
+                    assertTrue(true)
+                } catch (_: NumberFormatException) {
                     assertTrue(true)
                 }
             } else {
@@ -32,7 +34,9 @@ public object FuzzerDivisionSelfKt : FuzzPrefs() {
 
                 assertEquals(dividend, divisor.times(quotient).plus(remainder))
             }
-        } catch (e: BigMathException) {
+        } catch (e: NumberFormatException) {
+
+        } catch (e: ArithmeticException) {
 
         }
     }

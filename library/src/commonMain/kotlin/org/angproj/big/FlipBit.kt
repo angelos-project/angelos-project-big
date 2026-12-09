@@ -37,7 +37,7 @@ public fun BigInt.flipBit(pos: Int): BigInt = BigInt.innerFlipBit(this.mag, this
 
 
 internal fun BigInt.Companion.innerFlipBit(x: IntArray, xSig: BigSigned, pos: Int): IntArray {
-    ensure(pos >= 0) { BigMathException("Can not flip an imaginary bit at a negative position.") }
+    ensure(pos >= 0) { ArithmeticException("Can not flip an imaginary bit at a negative position.") }
 
     val bigCnt = pos.floorDiv(Int.SIZE_BITS)
     val result = IntArray(max(x.intLength(xSig), bigCnt + 2))
