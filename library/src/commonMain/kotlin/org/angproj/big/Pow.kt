@@ -29,7 +29,7 @@ package org.angproj.big
  * @throws BigMathException if the exponent is so large that the result would exceed available memory.
  */
 public fun BigInt.pow(exponent: Int): BigInt = when {
-    exponent < 0 -> ensure { BigMathException("Exponent can not be negative") }
+    exponent < 0 -> ensure { ArithmeticException("Exponent can not be negative") }
     exponent == 0 -> BigInt.one
     exponent == 1 -> this
     sigNum.isZero() -> this

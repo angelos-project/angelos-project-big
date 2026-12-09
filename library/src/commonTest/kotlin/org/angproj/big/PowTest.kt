@@ -32,7 +32,7 @@ class PowTest {
     fun testExponentIfNegative() {
         val number = Sampler.abstractBigInt(192)
 
-        assertFailsWith<BigMathException> { number.pow(-1) }
+        assertFailsWith<ArithmeticException> { number.pow(-1) }
     }
 
     /**

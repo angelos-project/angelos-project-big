@@ -20,6 +20,6 @@ import kotlin.test.assertFailsWith
 class UnsignedTest {
    @Test
    fun testZeroLengthUnsigned() {
-       assertFailsWith<BigMathException> { unsignedBigIntOf(byteArrayOf())}
+       assertFailsWith<NumberFormatException> { unsignedBigIntOf(byteArrayOf())}
    }
 }

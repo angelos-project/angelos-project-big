@@ -193,7 +193,7 @@ public fun BigInt.getByteSize(): Int = bitLength / 8 + 1
  *
  * @param value The ByteArray to convert to BigInt.
  * @return A BigInt representing the given ByteArray.
- * @throws BigMathException if the byte array is empty.
+ * @throws NumberFormatException if the byte array is empty.
  */
 public fun bigIntOf(value: ByteArray): BigInt = LoadAndSaveBigInt.internalOf(value)
 

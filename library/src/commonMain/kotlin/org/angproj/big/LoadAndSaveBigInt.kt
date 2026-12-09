@@ -339,7 +339,7 @@ public object LoadAndSaveBigInt {
      *
      * @param bytes the byte array to convert.
      * @return a [BigInt] instance.
-     * @throws BigMathException if the byte array is empty.
+     * @throws NumberFormatException if the byte array is empty.
      */
     public fun internalOf(bytes: ByteArray): BigInt = internalOf(bytes, bytes.size) { this[it] }
 
@@ -444,7 +444,7 @@ public object LoadAndSaveBigInt {
      * @param size the number of bytes to read.
      * @param readOctet lambda to read a byte at the specified index.
      * @return a [BigInt] instance.
-     * @throws BigMathException if size is zero.
+     * @throws NumberFormatException if size is zero.
      */
     public fun <E> internalOf(data: E, size: Int, readOctet: E.(i: Int) -> Byte): BigInt {
         ensure(size > 0) { NumberFormatException("Zero length magnitude") }

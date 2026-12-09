@@ -13,13 +13,17 @@ public object FuzzerPowKt : FuzzPrefs() {
         val f2 = data.consumeByte().toInt().mod(8)
 
         val r1 = try {
-            bigIntOf(f1).clearBit(f2).toByteArray()
+            bigIntOf(f1).pow(f2).toByteArray()
+        } catch (_: NumberFormatException) {
+            byteArrayOf()
         } catch (_: NumberFormatException) {
             byteArrayOf()
         }
 
         val r2 = try {
-            BigInteger(f1).clearBit(f2).toByteArray()
+            BigInteger(f1).pow(f2).toByteArray()
+        } catch (_: NumberFormatException) {
+            byteArrayOf()
         } catch (_: NumberFormatException) {
             byteArrayOf()
         }

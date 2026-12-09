@@ -73,7 +73,7 @@ public object Unsigned {
      *
      * @param bytes the byte array representing the magnitude of the `BigInt`.
      * @return a `BigInt` instance with the specified magnitude and positive sign, or zero sign if all bytes are zero.
-     * @throws BigMathException if the byte array is empty or has zero length.
+     * @throws NumberFormatException if the byte array is empty or has zero length.
      */
     public fun internalOf(bytes: ByteArray): BigInt = internalOf(bytes, bytes.size) { this[it] }
 
@@ -87,10 +87,10 @@ public object Unsigned {
      * @param size the number of bytes to read.
      * @param readOctet lambda to read a byte at the specified index.
      * @return a `BigInt` instance with [BigSigned.POSITIVE] or [BigSigned.ZERO] sign.
-     * @throws BigMathException if size is zero.
+     * @throws NumberFormatException if size is zero.
      */
     public fun <E> internalOf(data: E, size: Int, readOctet: E.(i: Int) -> Byte): BigInt {
-        ensure(size > 0) { BigMathException("Zero length magnitude") }
+        ensure(size > 0) { NumberFormatException("Zero length magnitude") }
 
         val firstOctet = data.readOctet(0).toInt()
         val mag = stripLeadingZeroBytes(firstOctet, data, size, readOctet)
