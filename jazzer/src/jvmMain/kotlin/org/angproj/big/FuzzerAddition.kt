@@ -14,7 +14,7 @@ public object FuzzerAdditionKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).add(bigIntOf(f2)).toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
             byteArrayOf()
         }
 

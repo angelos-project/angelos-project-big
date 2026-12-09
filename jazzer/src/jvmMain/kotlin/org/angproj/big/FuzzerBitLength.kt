@@ -12,9 +12,8 @@ public object FuzzerBitLengthKt : FuzzPrefs() {
         val f1 = data.consumeBytes(64)
 
         val r1 = try {
-            val b1 = bigIntOf(f1)
-            LoadAndSaveBigInt.bitLength(b1.mag, b1.sigNum)
-        } catch (_: BigMathException) {
+            bigIntOf(f1).bitLength
+        } catch (_: NumberFormatException) {
             -1
         }
 

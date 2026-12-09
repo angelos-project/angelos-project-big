@@ -38,7 +38,7 @@ public fun BigInt.clearBit(pos: Int): BigInt = BigInt.innerClearBit(this.mag, th
 
 
 internal fun BigInt.Companion.innerClearBit(x: IntArray, xSig: BigSigned, pos: Int): IntArray {
-    ensure(pos >= 0) { BigMathException("Can not flip an imaginary bit at a negative position.") }
+    ensure(pos >= 0) { ArithmeticException("Can not flip an imaginary bit at a negative position.") }
 
     val bigCnt = pos.floorDiv(Int.SIZE_BITS)
     val result = IntArray(max(x.intLength(xSig), (pos + 1).floorDiv(Int.SIZE_BITS) + 1))

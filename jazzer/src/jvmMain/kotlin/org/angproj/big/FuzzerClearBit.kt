@@ -14,7 +14,9 @@ public object FuzzerClearBitKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).clearBit(f2).toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
+            byteArrayOf()
+        } catch (_: ArithmeticException) {
             byteArrayOf()
         }
 

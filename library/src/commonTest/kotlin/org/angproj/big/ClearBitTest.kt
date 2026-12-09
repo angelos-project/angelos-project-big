@@ -49,6 +49,6 @@ class ClearBitTest {
     fun testNegPos() {
         val number = BigInt.one.shiftLeft(192).dec()
 
-        assertFailsWith<BigMathException> { number.clearBit(-100) }
+        assertFailsWith<ArithmeticException> { number.clearBit(-100) }
     }
 }

@@ -13,7 +13,7 @@ public object FuzzerBitCountKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).bitCount
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
             -1
         }
 
