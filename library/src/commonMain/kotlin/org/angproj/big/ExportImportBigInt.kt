@@ -174,14 +174,14 @@ public object ExportImportBigInt {
      * @param sigNum the sign to apply.
      * @param magnitude the magnitude array (may contain leading zeros).
      * @return a normalized [BigInt] instance.
-     * @throws BigMathException if the sign is [BigSigned.ZERO] but magnitude is non-empty.
+     * @throws NumberFormatException if the sign is [BigSigned.ZERO] but magnitude is non-empty.
      */
     public fun externalOf(sigNum: BigSigned, magnitude: IntArray): BigInt {
         val mag: IntArray = stripLeadingZeroInts(magnitude)
         val newSigNum = when {
             mag.isEmpty() -> BigSigned.ZERO
             else -> {
-                ensure(!sigNum.isZero()) { BigMathException("Signum magnitude mismatch") }
+                ensure(!sigNum.isZero()) { NumberFormatException("Signum magnitude mismatch") }
                 sigNum
             }
         }
