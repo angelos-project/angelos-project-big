@@ -54,12 +54,12 @@ class ModTest {
         val large = Sampler.abstractBigInt(256)
 
         // Validate that modulus zero throws an exception
-        assertFailsWith<BigMathException> {
+        assertFailsWith<ArithmeticException> {
             large.mod(BigInt.zero)
         }
 
         // Validate that modulus negative throws an exception
-        assertFailsWith<BigMathException> {
+        assertFailsWith<ArithmeticException> {
             large.mod(BigInt.minusOne)
         }
     }

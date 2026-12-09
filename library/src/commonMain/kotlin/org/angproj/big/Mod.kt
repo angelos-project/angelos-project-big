@@ -28,7 +28,7 @@ package org.angproj.big
  * @throws BigMathException if the modulus is not positive (zero or negative).
  */
 public fun BigInt.mod(value: BigInt): BigInt {
-    ensure(value.sigNum.isPositive()) { BigMathException("Modulus must be positive.") }
+    ensure(value.sigNum.isPositive()) { ArithmeticException("Modulus must be positive.") }
     val result = remainder(value)
     return if (result.sigNum.isNonNegative()) result else result.add(value)
 }

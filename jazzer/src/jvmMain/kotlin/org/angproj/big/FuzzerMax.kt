@@ -14,7 +14,7 @@ public object FuzzerMaxKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).max(bigIntOf(f2)).toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
             byteArrayOf()
         }
 

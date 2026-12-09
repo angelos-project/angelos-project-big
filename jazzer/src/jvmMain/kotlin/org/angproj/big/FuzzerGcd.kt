@@ -14,7 +14,7 @@ public object FuzzerGcdKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).gcd(bigIntOf(f2)).toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
             byteArrayOf()
         }
 
