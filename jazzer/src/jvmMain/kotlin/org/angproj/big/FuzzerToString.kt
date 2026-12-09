@@ -17,7 +17,10 @@ public object FuzzerToStringKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).toString(f2)
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
+            e1 = true
+            byteArrayOf().toString()
+        } catch (_: ArithmeticException) {
             e1 = true
             byteArrayOf().toString()
         }

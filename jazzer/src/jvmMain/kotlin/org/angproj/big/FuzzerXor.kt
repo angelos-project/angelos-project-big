@@ -15,7 +15,7 @@ public object FuzzerXorKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).xor(bigIntOf(f2)).toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
             byteArrayOf()
         }
 
