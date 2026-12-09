@@ -17,8 +17,6 @@
  */
 package org.angproj.big
 
-import org.angproj.sec.util.TypeSize
-
 /**
  * Adds two BigInt values together.
  *
@@ -69,7 +67,7 @@ internal fun BigInt.Companion.innerAdd(
             x.intGetComp(idx, xSig, xnz).longMask() +
                     y.intGetComp(idx, ySig, ynz).longMask()
         result.longSet(idx, carry)
-        carry = carry ushr TypeSize.intBits
+        carry = carry ushr Int.SIZE_BITS
     }
 
     return result

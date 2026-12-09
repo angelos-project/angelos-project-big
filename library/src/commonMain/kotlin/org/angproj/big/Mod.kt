@@ -14,8 +14,6 @@
  */
 package org.angproj.big
 
-import org.angproj.sec.util.ensure
-
 /**
  * Computes the modulus of this BigInt with respect to the specified modulus.
  *

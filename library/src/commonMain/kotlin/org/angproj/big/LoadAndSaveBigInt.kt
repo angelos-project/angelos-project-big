@@ -14,9 +14,6 @@
  */
 package org.angproj.big
 
-import org.angproj.sec.util.TypeSize
-import org.angproj.sec.util.ensure
-
 
 /**
  * Converts an [Int] to a [Long] by treating it as unsigned.
@@ -148,7 +145,7 @@ public object LoadAndSaveBigInt {
      * @param n the integer value.
      * @return the number of bits required (0 for zero, up to 32 for Int).
      */
-    public fun bitLengthForInt(n: Int): Int = TypeSize.intBits - n.countLeadingZeroBits()
+    public fun bitLengthForInt(n: Int): Int = Int.SIZE_BITS - n.countLeadingZeroBits()
 
     /**
      * Calculates the number of [Int] units needed to represent a [BigInt].
@@ -215,7 +212,7 @@ public object LoadAndSaveBigInt {
             var magTrailingZeroCount = 0
             var j: Int = mag.lastIndex
             while (mag[j] == 0) {
-                magTrailingZeroCount += TypeSize.intBits
+                magTrailingZeroCount += Int.SIZE_BITS
                 j--
             }
             magTrailingZeroCount += mag[j].countTrailingZeroBits()

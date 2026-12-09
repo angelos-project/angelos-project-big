@@ -14,9 +14,6 @@
  */
 package org.angproj.big
 
-import org.angproj.sec.util.ensure
-
-
 /**
  * Raises this [BigInt] to the power of the given [exponent].
  *

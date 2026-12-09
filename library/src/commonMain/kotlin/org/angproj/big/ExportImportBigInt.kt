@@ -14,9 +14,6 @@
  */
 package org.angproj.big
 
-import org.angproj.sec.util.TypeSize
-import org.angproj.sec.util.ensure
-
 
 /**
  * Converts an [IntArray] to a [BigInt].
@@ -24,6 +21,13 @@ import org.angproj.sec.util.ensure
  * @return a [BigInt] instance created from the integer array.
  */
 internal fun IntArray.valueOf(): BigInt = ExportImportBigInt.valueOf(this)
+
+
+internal fun Int.ceilDiv(other: Int): Int = -((-this).floorDiv(other))
+
+internal inline fun <reified T: Throwable> ensure(exc: () -> T): Nothing { throw exc() }
+
+internal inline fun <reified T: Throwable> ensure(expr: Boolean, exc: () -> T) { if (!expr) ensure(exc) }
 
 
 /**
@@ -151,7 +155,7 @@ public object ExportImportBigInt {
             else -> BigSigned.POSITIVE
         }
 
-        val newMag = when (val highWord = (newValue ushr TypeSize.intBits).toInt()) {
+        val newMag = when (val highWord = (newValue ushr Int.SIZE_BITS).toInt()) {
             0 -> IntArray(1).also { it[0] = newValue.toInt() }
             else -> IntArray(2).also {
                 it[0] = highWord
@@ -238,7 +242,7 @@ public object ExportImportBigInt {
     public fun longValue(x: IntArray, xSig: BigSigned): Long {
         val firstNonZero = x.firstNonzero()
         var result: Long = 0
-        for (i in 1 downTo 0) result = (result shl TypeSize.intBits) + (x.intGetComp(i, xSig, firstNonZero).longMask())
+        for (i in 1 downTo 0) result = (result shl Int.SIZE_BITS) + (x.intGetComp(i, xSig, firstNonZero).longMask())
         return result
     }
 }

@@ -17,7 +17,6 @@
  */
 package org.angproj.big
 
-import org.angproj.sec.util.TypeSize
 
 /**
  * Multiplies two BigInt values together.
@@ -55,7 +54,7 @@ internal fun BigInt.Companion.innerMultiply(x: IntArray, y: IntArray): IntArray 
             val k = j + i + 1
             (y[j].longMask() * x[i].longMask() + z[k].longMask() + carry).also {
                 z[k] = it.toInt()
-                carry = it ushr TypeSize.intBits
+                carry = it ushr Int.SIZE_BITS
             }
         }
         z[i] = carry.toInt()
@@ -73,7 +72,7 @@ internal fun BigInt.Companion.innerMultiplication(x: IntArray, y: IntArray): Int
     (y.lastIndex downTo 0).forEach { j ->
         (y[j].longMask() * x[xRev].longMask() + carry).also {
             z[j + k] = it.toInt()
-            carry = it ushr TypeSize.intBits
+            carry = it ushr Int.SIZE_BITS
         }
     }
     z[xRev] = carry.toInt()

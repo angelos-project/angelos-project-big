@@ -20,8 +20,7 @@
  */
 package org.angproj.big
 
-import org.angproj.sec.util.TypeSize
-import org.angproj.sec.util.ensure
+
 import kotlin.math.max
 
 /**
@@ -41,8 +40,8 @@ public fun BigInt.clearBit(pos: Int): BigInt = BigInt.innerClearBit(this.mag, th
 internal fun BigInt.Companion.innerClearBit(x: IntArray, xSig: BigSigned, pos: Int): IntArray {
     ensure(pos >= 0) { BigMathException("Can not flip an imaginary bit at a negative position.") }
 
-    val bigCnt = pos.floorDiv(TypeSize.intBits)
-    val result = IntArray(max(x.intLength(xSig), (pos + 1).floorDiv(TypeSize.intBits) + 1))
+    val bigCnt = pos.floorDiv(Int.SIZE_BITS)
+    val result = IntArray(max(x.intLength(xSig), (pos + 1).floorDiv(Int.SIZE_BITS) + 1))
     val xnz = x.firstNonzero()
 
     result.indices.forEach { result.intSet(it, x.intGetComp(it, xSig, xnz)) }

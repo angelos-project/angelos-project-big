@@ -21,8 +21,6 @@
  */
 package org.angproj.big
 
-import org.angproj.sec.util.TypeSize
-
 /**
  * Shift this BigInt right by the specified number of bits.
  *
@@ -64,7 +62,7 @@ internal fun BigInt.Companion.innerShiftRight(n: Int, x: BigInt): BigInt {
 
     val newMagLen = magLen - nInts
     val newMagLast = newMagLen - 1
-    val nBitsInv = TypeSize.intBits - nBits
+    val nBitsInv = Int.SIZE_BITS - nBits
     if (nBits == 0) {
         newMag = x.mag.copyOf(newMagLen)
     } else {
