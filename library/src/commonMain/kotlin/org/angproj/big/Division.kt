@@ -72,7 +72,7 @@ public fun BigInt.remainder(value: BigInt): BigInt = divideAndRemainder(value).s
 public fun BigInt.divideAndRemainder(
     value: BigInt
 ): Pair<BigInt, BigInt> = when {
-    value.sigNum.isZero() -> ensure { BigMathException("Divisor can not be zero.") }
+    value.sigNum.isZero() -> ensure { ArithmeticException("Divisor can not be zero.") }
     value.compareSpecial(BigInt.one) == BigCompare.EQUAL -> Pair(this, BigInt.zero)
     sigNum.isZero() -> Pair(BigInt.zero, BigInt.zero)
     else -> {

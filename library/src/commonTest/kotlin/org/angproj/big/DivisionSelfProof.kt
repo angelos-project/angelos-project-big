@@ -53,7 +53,7 @@ class DivisionSelfProof {
 
             assertEquals(dividend, divisor.times(quotient).plus(remainder))
         } else {
-            assertFailsWith<BigMathException> { dividend.divideAndRemainder(divisor) }
+            assertFailsWith<ArithmeticException> { dividend.divideAndRemainder(divisor) }
         }
     }
 

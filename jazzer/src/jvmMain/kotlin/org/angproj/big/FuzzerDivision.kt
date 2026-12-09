@@ -18,7 +18,10 @@ public object FuzzerDivisionKt : FuzzPrefs() {
         val r1 = try {
             bigIntOf(f1).divideAndRemainder(bigIntOf(f2)).let {
                 Pair(it.first.toByteArray(), it.second.toByteArray()) }
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
+            e1 = true
+            Pair(byteArrayOf(), byteArrayOf())
+        } catch (_: ArithmeticException) {
             e1 = true
             Pair(byteArrayOf(), byteArrayOf())
         }

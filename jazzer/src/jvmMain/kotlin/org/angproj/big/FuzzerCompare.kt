@@ -14,7 +14,7 @@ public object FuzzerCompareKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).compareTo(bigIntOf(f2)).toString()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
             ""
         }
 
