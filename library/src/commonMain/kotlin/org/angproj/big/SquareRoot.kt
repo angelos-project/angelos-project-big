@@ -14,8 +14,6 @@
  */
 package org.angproj.big
 
-import org.angproj.sec.util.ensure
-
 /**
  * Computes the integer square root of this BigInt.
  *
@@ -41,18 +39,11 @@ public fun BigInt.sqrtAndRemainder(): Pair<BigInt, BigInt> {
     ensure<BigMathException>(this >= BigInt.zero) { BigMathException("Square root of negative BigInt is not supported.") }
     if (this == BigInt.zero || this == BigInt.one) return Pair(this, BigInt.zero)
 
-    var low = BigInt.zero
-    var high = this
-    var mid: BigInt
-
-    while (low < high) {
-        mid = (low + high + BigInt.one) shr 1
-        val midSq = mid * mid
-        when {
-            midSq > this -> high = mid - BigInt.one
-            else -> low = mid
-        }
+    var x = BigInt.one shl ((this.bitLength + 1) shr 1)
+    while (true) {
+        val y = (x + this / x) shr 1
+        if (y >= x) return Pair(x, this - (x * x))
+        x = y
     }
-    val remainder = this - (low * low)
-    return Pair(low, remainder)
 }
+

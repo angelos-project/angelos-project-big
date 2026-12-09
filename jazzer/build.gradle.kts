@@ -16,7 +16,6 @@ kotlin {
     sourceSets {
         jvmMain.dependencies {
             api(project(":library"))
-            implementation(libs.angproj.secrand)
             implementation(libs.kotlin.test)
             implementation(libs.kotlin.jazzer)
             implementation(libs.kotlin.jazzer.api)

@@ -63,7 +63,6 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation(libs.angproj.secrand)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

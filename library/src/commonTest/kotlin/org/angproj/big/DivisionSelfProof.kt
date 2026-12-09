@@ -14,7 +14,6 @@
  */
 package org.angproj.big
 
-import org.angproj.sec.util.floorMod
 import kotlin.math.absoluteValue
 import kotlin.random.Random
 import kotlin.test.Test
@@ -27,6 +26,8 @@ import kotlin.test.assertFailsWith
  * Some bug with the magnitude array?
  * */
 class DivisionSelfProof {
+
+    fun Int.floorMod(other: Int): Int = this - this.floorDiv(other) * other
 
     val maxLong = 32 //256
     val maxShort = 32 //192

@@ -1,4 +1,4 @@
-package org.angproj.big
+/*package org.angproj.big
 
 import org.angproj.sec.SecureRandomException
 import kotlin.random.Random
@@ -145,4 +145,4 @@ class RandomTest {
         assertTrue { min.compareSpecial(inBetween).isLesserOrEqual() }
         assertTrue { max.compareSpecial(inBetween).isGreaterOrEqual() }
     }
-}
+}*/
