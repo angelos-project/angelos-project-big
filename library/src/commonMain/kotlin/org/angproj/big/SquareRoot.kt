@@ -36,7 +36,7 @@ public fun BigInt.sqrt(): BigInt = sqrtAndRemainder().first
  * @throws BigMathException if this BigInt is negative.
  */
 public fun BigInt.sqrtAndRemainder(): Pair<BigInt, BigInt> {
-    ensure<BigMathException>(this >= BigInt.zero) { BigMathException("Square root of negative BigInt is not supported.") }
+    ensure<ArithmeticException>(this >= BigInt.zero) { ArithmeticException("Square root of negative BigInt is not supported.") }
     if (this == BigInt.zero || this == BigInt.one) return Pair(this, BigInt.zero)
 
     var x = BigInt.one shl ((this.bitLength + 1) shr 1)

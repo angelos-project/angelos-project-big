@@ -14,7 +14,9 @@ public object FuzzerSqrtKt : FuzzPrefs() {
         val r1 = try {
             bigIntOf(f1).sqrtAndRemainder().let {
                 Pair(it.first.toByteArray(), it.second.toByteArray()) }
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
+            Pair(byteArrayOf(), byteArrayOf())
+        } catch (_: ArithmeticException) {
             Pair(byteArrayOf(), byteArrayOf())
         }
 

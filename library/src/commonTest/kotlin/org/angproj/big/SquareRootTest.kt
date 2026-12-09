@@ -69,6 +69,6 @@ class SquareRootTest {
     @Test
     fun testSqrt_negative_throws() {
         val x = bigIntOf(-1)
-        assertFailsWith<BigMathException> { x.sqrt() }
+        assertFailsWith<ArithmeticException> { x.sqrt() }
     }
 }

@@ -14,7 +14,7 @@ public object FuzzerShiftRightKt : FuzzPrefs() {
 
         val r1 = try {
             bigIntOf(f1).shiftRight(f2).toByteArray()
-        } catch (_: BigMathException) {
+        } catch (_: NumberFormatException) {
             byteArrayOf()
         }
 
