@@ -31,7 +31,7 @@ import kotlin.math.max
  *
  * @param pos The position of the bit to flip (0-indexed, where 0 is the least significant bit).
  * @return A new [BigInt] with the specified bit flipped.
- * @throws BigMathException if the position is negative.
+ * @throws ArithmeticException if the position is negative.
  */
 public fun BigInt.flipBit(pos: Int): BigInt = BigInt.innerFlipBit(this.mag, this.sigNum, pos).valueOf()
 

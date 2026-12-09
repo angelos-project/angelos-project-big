@@ -21,7 +21,7 @@ package org.angproj.big
  * square is less than or equal to this BigInt.
  *
  * @return The integer square root of this BigInt.
- * @throws BigMathException if this BigInt is negative.
+ * @throws ArithmeticException if this BigInt is negative.
  */
 public fun BigInt.sqrt(): BigInt = sqrtAndRemainder().first
 
