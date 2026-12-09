@@ -10,13 +10,13 @@ public object FuzzerPowKt : FuzzPrefs() {
     @JvmStatic
     public fun fuzzerTestOneInput(data: FuzzedDataProvider) {
         val f1 = data.consumeBytes(64)
-        val f2 = data.consumeByte().toInt().mod(8)
+        val f2 = data.consumeByte().toInt().mod(10) -1
 
         val r1 = try {
             bigIntOf(f1).pow(f2).toByteArray()
         } catch (_: NumberFormatException) {
             byteArrayOf()
-        } catch (_: NumberFormatException) {
+        } catch (_: ArithmeticException) {
             byteArrayOf()
         }
 
@@ -24,7 +24,7 @@ public object FuzzerPowKt : FuzzPrefs() {
             BigInteger(f1).pow(f2).toByteArray()
         } catch (_: NumberFormatException) {
             byteArrayOf()
-        } catch (_: NumberFormatException) {
+        } catch (_: ArithmeticException) {
             byteArrayOf()
         }
 
